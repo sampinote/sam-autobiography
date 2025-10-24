@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sam’s Vibes</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            background: linear-gradient(135deg, #041977 0%, #2727dc 50%, #80aadb 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="stars" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="5" cy="15" r="0.5" fill="%23ffffff" opacity="0.05"/></pattern></defs><rect width="100" height="100" fill="url(%23stars)"/></svg>');
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: rgba(255, 255, 255, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            backdrop-filter: blur(15px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(45deg, #ffd86b, #5e6eff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            transition: color 0.3s, transform 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffd86b;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #ffd86b;
+            transform: translateY(-2px);
+        }
+
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 70%, rgba(255, 216, 107, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(102, 126, 234, 0.3) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            background: linear-gradient(45deg, #fff, #ffd86b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(45deg, #ffd86b, #ff5e62);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            margin: 10px 0 20px;
+            color: #f8f8f8;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ffd86b, #ff5e62);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 216, 107, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 216, 107, 0.5);
+        }
+
+        .hero-img {
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-img img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .hero-img img:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-img::before {
+            content: '🎨';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 2em;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .section {
+            text-align: center;
+            padding: 100px 60px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 30px auto;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            animation: slideIn 1s ease-out both;
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+        }
+
+        .section:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .section:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        .section:nth-child(4) {
+            animation-delay: 1.5s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ffd86b, #ff5e62);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #ffd86b, #ff5e62);
+            border-radius: 2px;
+        }
+
+        .section p {
+            font-size: 1.1em;
+            color: #f8f8f8;
+            line-height: 1.6;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .timeline-item {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255, 216, 107, 0.1), rgba(255, 94, 98, 0.1));
+            z-index: -1;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .timeline-item h3 {
+            color: #ffd86b;
+            margin-bottom: 10px;
+        }
+
+        .family-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .member {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            transition: transform 0.3s;
+        }
+
+        .member:hover {
+            transform: scale(1.05);
+        }
+
+        .member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid #ffd86b;
+            object-fit: cover;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .member img:hover {
+            transform: rotate(10deg);
+            box-shadow: 0 10px 20px rgba(255, 216, 107, 0.5);
+        }
+
+        .member p {
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            font-size: 0.9em;
+            color: #fff;
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 20px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .section {
+                padding: 50px 20px;
+                width: 95%;
+            }
+
+            .family-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .member img {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">Sam Pinote</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#journey">Journey</a></li>
+                <li><a href="#family">Family</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Hi There,<br>I'm <span>Sam</span></h1>
+            <p>Dreamer • Music Lover • Future Web Developer</p>
+            <a href="#about" class="btn">About Me</a>
+        </div>
+        <div class="hero-img">
+            <img src="https://scontent.fmnl4-2.fna.fbcdn.net/v/t39.30808-6/500542198_1255263075947649_6502645878342959415_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=105&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=OKh5Z2vBzk8Q7kNvwF6Wc1X&_nc_oc=AdmU69dZs_KFv61_Wa5HdFOy4yYZgMAyeO0KT8TsEPnLHjcS0uCF_mgmeAik3-jzWss&_nc_zt=23&_nc_ht=scontent.fmnl4-2.fna&_nc_gid=ZV1iErqDOWTquclVaPcB5g&oh=00_Afe4UeWcbTbhYo8gd82YJfKp5lGOE9-8PuIFCzyEf6VOkg&oe=68FE55B9"
+                alt="Sam" />
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <h2>About Me</h2>
+        <p>
+            I'm Sam — a creative soul who loves music, art, and technology.
+            I aim to be a successful web developer someday, combining creativity
+            and logic to make beautiful things on the web. My journey is about
+            constant growth, embracing challenges, and inspiring others.
+        </p>
+    </section>
+
+    <section id="journey" class="section">
+        <h2>My Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>Early Days</h3>
+                <p>Started my education with a passion for learning and creativity, discovering interests in music and
+                    tech.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Growth & Challenges</h3>
+                <p>Over the years, I've faced obstacles that built my resilience, balancing hard work with curiosity and
+                    kindness.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="family" class="section family">
+        <h2>My Family 💕</h2>
+        <div class="family-container">
+            <div class="member">
+                <img src="https://scontent.fmnl4-7.fna.fbcdn.net/v/t1.6435-9/131097219_835185910652806_8712845694356201107_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=4qM8JzjI61EQ7kNvwHgiW0I&_nc_oc=Adnwa7bOdlhQfTfREHdv4WhXmOMxpYE-ajVkmhAqnjoL-nSDhg7cPnV7H32JMGFXJSQ&_nc_zt=23&_nc_ht=scontent.fmnl4-7.fna&_nc_gid=uLkZJl6jDBj3Zb-bB8MFRg&oh=00_Afflq9ETkzKJxj7re0QRNZ_iNUUAZOYHO3hzMmGQSWV8BA&oe=691FFE6D"
+                    alt="Mother">
+                <p>My Mother</p>
+
+            </div>
+            <div class="member">
+                <img src="https://scontent.fmnl4-4.fna.fbcdn.net/v/t39.30808-6/461940615_8211145448982866_2534276796013282831_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=ZGdWYDqVajMQ7kNvwGVlFnU&_nc_oc=Adl1vpz4x7BkUoHJu_NYeeHoQw3IKomNIjjYNV64q3dJDAly58Cl9GDkek2f7RwHh4U&_nc_zt=23&_nc_ht=scontent.fmnl4-4.fna&_nc_gid=BVt4HszrYIFksUi7lec6wQ&oh=00_AfdXOrEFDXQdhErYM9zeElrbOB1sUjocMoETyxYhaZlk4Q&oe=68FE43FD"
+                    alt="Father">
+                <p>My Father</p>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>
